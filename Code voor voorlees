@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Voorlees-website — automatisch voorlezen van tekst & alt-tags</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+            line-height: 1.5
+        }
+
+        body {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 16px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.6rem
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        button,
+        input,
+        select {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ddd
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px
+        }
+
+        .card {
+            padding: 12px;
+            border-radius: 12px;
+            background: #fafafa;
+            margin: 14px 0
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Welkom — automatisch voorlezen</h1>
+        <div class="controls" aria-hidden="false">
+            <button id="playBtn">▶️ Start voorlezen</button>
+            <button id="pauseBtn">⏸️ Pauze</button>
+            <button id="stopBtn">⏹️ Stop</button>
+            <label for="voiceSelect" class="sr-only">Stem kiezen</label>
+            <select id="voiceSelect" aria-label="Kies stem"></select>
+            <label for="rate" style="margin-left:10px;">Snelheid:</label>
+            <input id="rate" type="range" min="0.5" max="1.5" step="0.1" value="0.9">
+            <span id="rateValue">0.9</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="card" data-read>
+            <h2 data-read>Wat hier allemaal leeft</h2>
+        </section>
+
+        <section class="card" data-read>
+            <h3 data-read>De slechtvalk</h3>
+            <p data-read>De slechtvalk (Falco peregrinus) is onze grootste valk, groter en zwaarder dan andere soorten
+                valken als smelleken en boomvalk. De slechtvalk valt niet alleen op door zijn snelle vlucht, ook de
+                spitse vleugels en de relatief korte staart zijn kenmerkend.</p>
+
+            <figure>
+                <img src=istockphoto-927611050-612x612.jpg alt="Afbeelding van een slechtvalk" data-read>
+                <figcaption>Afbeelding van een slechtvalk</figcaption>
+            </figure>
+
+            <h3 data-read>Jagen op topsnelheid</h3>
+            <p data-read>Man en vrouw slechtvalk zijn een uitstekend jachtduo, zowel in de winter als in de broedperiode
+                jagen ze vaak samen. De een zorgt voor paniek in een groep overvliegende steltlopers of zangvogels,
+                terwijl de ander in de chaos die ene kanoet (hun prooi) weet te grijpen. In de neusgaten van een
+                slechtvalk zit een soort knobbeltje dat moet voorkomen dat een slechtvalk tijdens topsnelheid niet kan
+                ademhalen.</p>
+
+            <figure>
+                <img src="1db217a3-cba9-40da-b1bd-f0c64f8f434c.png" alt="Afbeelding van een slechtvalk kanoet"
+                    data-read>
+                <figcaption>Afbeelding van een slechtvalk kanoet</figcaption>
+            </figure>
+
+            <h3 data-read>De adder</h3>
+            <p data-read>De adder is de enige gifslang van Nederland, maar ook een schuw dier dat liever wegschiet dan
+                bijt.</p>
+
+            <figure>
+                <img src="differences-structure-color-common-european-600nw-250402933.png"
+                    alt="Afbeelding van een adder" data-read>
+                <figcaption>Afbeelding van een adder</figcaption>
+            </figure>
+
+            <h3 data-read>De huid</h3>
+            <p data-read>Een adder groeit zijn leven lang, maar zijn huid niet. Daarom vervelt hij meerdere keren per
+                jaar. De oude huid laat hij achter als een perfecte, doorschijnende afdruk van zijn schubben, soms vind
+                je er een langs een pad.</p>
+
+            <figure>
+                <img src="1453191_stock-photo-green-snake-skin.png" alt="Voelbare adderhuid" data-read>
+                <figcaption>Voelbare adderhuid. Voel de huid op het bord!</figcaption>
+            </figure>
+
+
+
+        </section>
+
+        <section class="card" data-read>
+            <h2 data-read>Afbeeldingen</h2>
+
+            <figure>
+                <img src="https://picsum.photos/id/1025/800/400" alt="Hond die naar de camera kijkt" data-read>
+                <figcaption>Een nieuwsgierige hond.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://picsum.photos/id/1043/800/400" alt="Stadsskyline bij zonsondergang" data-read>
+                <figcaption>De skyline van een stad bij zonsondergang.</figcaption>
+            </figure>
+        </section>
+
+        <section class="card">
+            <h2>Toegankelijkheid</h2>
+            <p>We gebruiken alt-teksten voor schermlezers en ARIA-kenmerken. Als uw browser automatisch spreken
+                blokkeert, klik dan op "Start voorlezen".</p>
+        </section>
+
+        <div aria-live="polite" id="announce" class="sr-only">Voorleesstatus wordt hier weergegeven</div>
+    </main>
+
+    <script>
+        (function () {
+            const synth = window.speechSynthesis;
+            const playBtn = document.getElementById('playBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            const voiceSelect = document.getElementById('voiceSelect');
+            const announce = document.getElementById('announce');
+            const rateInput = document.getElementById('rate');
+            const rateValue = document.getElementById('rateValue');
+
+            let voices = [];
+            let utteranceQueue = [];
+            let currentUtterance = null;
+
+            rateInput.addEventListener('input', () => {
+                rateValue.textContent = rateInput.value;
+            });
+
+            function gatherReadableElements() {
+                const nodes = Array.from(document.querySelectorAll('[data-read]'));
+                const texts = [];
+                nodes.forEach(node => {
+                    let txt = '';
+                    if (node.tagName === 'IMG') {
+                        const alt = node.getAttribute('alt') || '';
+                        if (alt.trim()) texts.push({ type: 'img', text: alt, tag: 'IMG' });
+                    } else {
+                        txt = node.innerText && node.innerText.trim();
+                        if (txt) texts.push({ type: 'text', text: txt, tag: node.tagName });
+                    }
+                });
+                return texts;
+            }
+
+            function buildUtterances(list) {
+                utteranceQueue = [];
+                list.forEach(item => {
+                    const u = new SpeechSynthesisUtterance(item.text);
+                    u.rate = parseFloat(rateInput.value);
+                    u.pitch = 1;
+                    utteranceQueue.push(u);
+
+                    if (item.tag && /^H[1-6]$/.test(item.tag)) {
+                        const pause = new SpeechSynthesisUtterance('');
+                        pause.rate = 1;
+                        pause.onstart = () => setTimeout(() => { }, 800);
+                        utteranceQueue.push(pause);
+                    } else if (item.tag === 'P') {
+                        const pause = new SpeechSynthesisUtterance('');
+                        pause.rate = 1;
+                        pause.onstart = () => setTimeout(() => { }, 500);
+                        utteranceQueue.push(pause);
+                    }
+                });
+            }
+
+            function populateVoices() {
+                voices = synth.getVoices();
+                voiceSelect.innerHTML = '';
+                voices.forEach((v, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = i;
+                    opt.textContent = v.name + (v.lang ? (' — ' + v.lang) : '');
+                    voiceSelect.appendChild(opt);
+                });
+                const nlIndex = voices.findIndex(v => /nl|nl-NL/i.test(v.lang || '') || /dutch/i.test(v.name));
+                if (nlIndex >= 0) voiceSelect.value = nlIndex;
+            }
+
+            function setVoiceOnUtterances(index) {
+                if (!utteranceQueue.length) return;
+                const v = voices[index];
+                utteranceQueue.forEach(u => u.voice = v || null);
+            }
+
+            function playQueue() {
+                if (!utteranceQueue.length) return;
+                if (synth.speaking) return;
+                speakNext();
+            }
+
+            function speakNext() {
+                if (utteranceQueue.length === 0) return;
+                currentUtterance = utteranceQueue.shift();
+                currentUtterance.onend = () => {
+                    announce.textContent = 'Voorlezen: volgende';
+                    speakNext();
+                };
+                currentUtterance.onerror = e => {
+                    console.error('Speech error', e);
+                    speakNext();
+                };
+                synth.speak(currentUtterance);
+                announce.textContent = 'Voorlezen: ' + (currentUtterance.text.slice(0, 60));
+            }
+
+            function pause() { if (synth.speaking && !synth.paused) synth.pause(); }
+            function resume() { if (synth.paused) synth.resume(); }
+            function stop() { synth.cancel(); utteranceQueue = []; currentUtterance = null; announce.textContent = 'Gestopt'; }
+
+            playBtn.addEventListener('click', () => {
+                if (synth.paused) { resume(); return; }
+                const list = gatherReadableElements();
+                buildUtterances(list);
+                setTimeout(() => {
+                    const idx = parseInt(voiceSelect.value || 0, 10);
+                    setVoiceOnUtterances(idx);
+                    playQueue();
+                }, 50);
+            });
+
+            pauseBtn.addEventListener('click', () => { pause(); });
+            stopBtn.addEventListener('click', () => { stop(); });
+
+            voiceSelect.addEventListener('change', () => {
+                const idx = parseInt(voiceSelect.value || 0, 10);
+                setVoiceOnUtterances(idx);
+            });
+
+            populateVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = populateVoices;
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                try {
+                    const list = gatherReadableElements();
+                    buildUtterances(list);
+                    const nlIndex = voices.findIndex(v => /nl|nl-NL/i.test(v.lang || '') || /dutch/i.test(v.name));
+                    if (nlIndex >= 0) voiceSelect.value = nlIndex;
+                    const idx = parseInt(voiceSelect.value || 0, 10);
+                    setVoiceOnUtterances(idx);
+                    playQueue();
+                } catch (e) {
+                    console.warn('Autoplay niet gelukt of geblokkeerd', e);
+                }
+            });
+
+            if (!('speechSynthesis' in window)) {
+                alert('Uw browser ondersteunt geen spraaksynthese. Gebruik een moderne browser zoals Chrome, Edge of Safari.');
+            }
+
+        })();
+    </script>
+</body>
+
+</html>
